@@ -1,0 +1,242 @@
+{
+ "SF7|LoRa": {
+  "aclr_db": -41.51,
+  "obw99_khz": 130.86,
+  "B": 8
+ },
+ "SF7|ICS": {
+  "aclr_db": -34.24,
+  "obw99_khz": 135.74,
+  "B": 4
+ },
+ "SF7|SSK": {
+  "aclr_db": -41.5,
+  "obw99_khz": 130.86,
+  "B": 8
+ },
+ "SF7|PS-ICS": {
+  "aclr_db": -31.1,
+  "obw99_khz": 146.24,
+  "B": 8
+ },
+ "SF7|SSK-ICS": {
+  "aclr_db": -34.19,
+  "obw99_khz": 136.23,
+  "B": 4
+ },
+ "SF7|SSK-PS-ICS": {
+  "aclr_db": -31.11,
+  "obw99_khz": 146.24,
+  "B": 8
+ },
+ "SF7|OPT-4": {
+  "aclr_db": -29.39,
+  "obw99_khz": 161.87,
+  "B": 8
+ },
+ "SF7|OPT-8": {
+  "aclr_db": -29.02,
+  "obw99_khz": 166.75,
+  "B": 8
+ },
+ "SF7|EICS": {
+  "aclr_db": -28.82,
+  "obw99_khz": 169.92,
+  "B": 8
+ },
+ "SF7|LC-32": {
+  "aclr_db": -28.81,
+  "obw99_khz": 170.17,
+  "B": 8
+ },
+ "SF7|PGL-32": {
+  "aclr_db": -29.06,
+  "obw99_khz": 166.02,
+  "B": 8
+ },
+ "SF7|SSK-PGL-16": {
+  "aclr_db": -29.22,
+  "obw99_khz": 163.82,
+  "B": 8
+ },
+ "SF9|LoRa": {
+  "aclr_db": -47.35,
+  "obw99_khz": 124.76,
+  "B": 8
+ },
+ "SF9|ICS": {
+  "aclr_db": -40.67,
+  "obw99_khz": 125.49,
+  "B": 4
+ },
+ "SF9|SSK": {
+  "aclr_db": -47.49,
+  "obw99_khz": 124.51,
+  "B": 8
+ },
+ "SF9|PS-ICS": {
+  "aclr_db": -37.22,
+  "obw99_khz": 126.46,
+  "B": 8
+ },
+ "SF9|SSK-ICS": {
+  "aclr_db": -41.08,
+  "obw99_khz": 125.49,
+  "B": 4
+ },
+ "SF9|SSK-PS-ICS": {
+  "aclr_db": -37.65,
+  "obw99_khz": 126.22,
+  "B": 8
+ },
+ "SF9|OPT-4": {
+  "aclr_db": -35.9,
+  "obw99_khz": 127.44,
+  "B": 8
+ },
+ "SF9|OPT-8": {
+  "aclr_db": -35.44,
+  "obw99_khz": 127.93,
+  "B": 8
+ },
+ "SF9|EICS": {
+  "aclr_db": -35.24,
+  "obw99_khz": 127.93,
+  "B": 8
+ },
+ "SF9|LC-32": {
+  "aclr_db": -35.3,
+  "obw99_khz": 127.93,
+  "B": 8
+ },
+ "SF9|PGL-32": {
+  "aclr_db": -35.55,
+  "obw99_khz": 127.44,
+  "B": 8
+ },
+ "SF9|SSK-PGL-16": {
+  "aclr_db": -35.74,
+  "obw99_khz": 127.44,
+  "B": 8
+ },
+ "SF10|LoRa": {
+  "aclr_db": -50.51,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF10|ICS": {
+  "aclr_db": -42.58,
+  "obw99_khz": 124.02,
+  "B": 4
+ },
+ "SF10|SSK": {
+  "aclr_db": -50.42,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF10|PS-ICS": {
+  "aclr_db": -40.85,
+  "obw99_khz": 124.51,
+  "B": 8
+ },
+ "SF10|SSK-ICS": {
+  "aclr_db": -41.97,
+  "obw99_khz": 124.02,
+  "B": 4
+ },
+ "SF10|SSK-PS-ICS": {
+  "aclr_db": -40.2,
+  "obw99_khz": 124.51,
+  "B": 8
+ },
+ "SF10|OPT-4": {
+  "aclr_db": -38.78,
+  "obw99_khz": 124.76,
+  "B": 8
+ },
+ "SF10|OPT-8": {
+  "aclr_db": -38.29,
+  "obw99_khz": 125.0,
+  "B": 8
+ },
+ "SF10|EICS": {
+  "aclr_db": -37.93,
+  "obw99_khz": 125.0,
+  "B": 8
+ },
+ "SF10|LC-32": {
+  "aclr_db": -38.08,
+  "obw99_khz": 125.0,
+  "B": 8
+ },
+ "SF10|PGL-32": {
+  "aclr_db": -38.43,
+  "obw99_khz": 125.0,
+  "B": 8
+ },
+ "SF10|SSK-PGL-16": {
+  "aclr_db": -38.52,
+  "obw99_khz": 124.51,
+  "B": 8
+ },
+ "SF12|LoRa": {
+  "aclr_db": -56.42,
+  "obw99_khz": 123.29,
+  "B": 8
+ },
+ "SF12|ICS": {
+  "aclr_db": -47.6,
+  "obw99_khz": 123.54,
+  "B": 4
+ },
+ "SF12|SSK": {
+  "aclr_db": -56.24,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|PS-ICS": {
+  "aclr_db": -44.48,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|SSK-ICS": {
+  "aclr_db": -47.67,
+  "obw99_khz": 123.54,
+  "B": 4
+ },
+ "SF12|SSK-PS-ICS": {
+  "aclr_db": -44.13,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|OPT-4": {
+  "aclr_db": -42.75,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|OPT-8": {
+  "aclr_db": -42.77,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|EICS": {
+  "aclr_db": -42.47,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|LC-32": {
+  "aclr_db": -42.4,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|PGL-32": {
+  "aclr_db": -42.88,
+  "obw99_khz": 123.54,
+  "B": 8
+ },
+ "SF12|SSK-PGL-16": {
+  "aclr_db": -42.78,
+  "obw99_khz": 123.54,
+  "B": 8
+ }
+}
