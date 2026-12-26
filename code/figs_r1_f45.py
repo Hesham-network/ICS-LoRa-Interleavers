@@ -6,7 +6,7 @@ import system as S
 OUT = "figs/"
 W = "work/"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.labelsize": 8, "legend.fontsize": 6.3, "xtick.labelsize": 7.5,
-                     "ytick.labelsize": 7.5, "savefig.dpi": 300, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
+                     "ytick.labelsize": 7.5, "savefig.dpi": 600, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
                      "lines.linewidth": 1.2, "mathtext.fontset": "dejavuserif"})
 def save(fig, name):
     fig.tight_layout(pad=0.3); fig.savefig(OUT + name + ".png", bbox_inches="tight", pad_inches=0.02); plt.close(fig); print("saved", name)

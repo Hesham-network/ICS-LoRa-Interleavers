@@ -19,7 +19,7 @@ def profile(SF, p):
     return np.abs(z)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "figs/"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
-    "savefig.dpi": 300, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5, "mathtext.fontset": "dejavuserif"})
+    "savefig.dpi": 600, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5, "mathtext.fontset": "dejavuserif"})
 SF = 8; N = 256; C3 = {4: "#eb6834", 8: "#1baf7a", 16: "#8a5cd6"}
 for B, nm in ((4, "a"), (8, "b"), (16, "c")):
     fig, ax = plt.subplots(figsize=(2.3, 1.55))

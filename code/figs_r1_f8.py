@@ -6,7 +6,7 @@ import system as S
 OUT = "figs/"
 W = "work/"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.labelsize": 8, "legend.fontsize": 6.3, "xtick.labelsize": 7.5,
-                     "ytick.labelsize": 7.5, "savefig.dpi": 300, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
+                     "ytick.labelsize": 7.5, "savefig.dpi": 600, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
                      "lines.linewidth": 1.2, "mathtext.fontset": "dejavuserif"})
 def save(fig, name):
     fig.tight_layout(pad=0.3); fig.savefig(OUT + name + ".png", bbox_inches="tight", pad_inches=0.02); plt.close(fig); print("saved", name)
@@ -35,7 +35,7 @@ etas = [0.0, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0]
 for nm in ["SSK-PS-ICS", "EICS", "PGL-32"]:
     for grp, ls in (("eta", "--"), ("eta51", "-")):
         g = [100 * (P3[f"SENS|{grp}|{nm}|{e}"]["r99_every"][0] / P3[f"SENS|{grp}|LoRa|{e}"]["r99_every"][0] - 1) for e in etas]
-        ax.plot(range(len(etas)), g, ls, marker=MK[nm], ms=3.5, color=COL[nm], label=f"{nm}, {'51' if grp == 'eta51' else '20'} B")
+        ax.plot(range(len(etas)), g, ls, marker=MK[nm], ms=3.5, color=COL[nm], label=f"{'EICS-style' if nm == 'EICS' else nm}, {'51' if grp == 'eta51' else '20'} B")
 ax.set_xticks(range(len(etas))); ax.set_xticklabels([str(e) for e in etas])
 ax.axhline(0, color="k", lw=0.7); ax.set(xlabel=r"residual Doppler-rate fraction $\eta$", ylabel="gain over LoRa (%)")
 ax.legend(frameon=False, fontsize=5.5, ncol=1, loc="upper left", handlelength=2.8)
@@ -45,6 +45,6 @@ for grp, vals, xl, nm_ in (("alt", [400, 550, 800, 1200], "orbit altitude (km)",
     fig, ax = plt.subplots(figsize=W2)
     for nm in ["SSK-PS-ICS", "EICS", "PGL-32"]:
         g = [100 * (P3[f"SENS|{grp}|{nm}|{v}"]["r99_every"][0] / P3[f"SENS|{grp}|LoRa|{v}"]["r99_every"][0] - 1) for v in vals]
-        ax.plot(vals, g, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=nm)
+        ax.plot(vals, g, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=("EICS-style" if nm == "EICS" else nm))
     ax.axhline(0, color="k", lw=0.7); ax.set(xlabel=xl, ylabel="gain over LoRa (%)"); ax.legend(frameon=False, fontsize=5.8)
     save(fig, f"f08{nm_}")

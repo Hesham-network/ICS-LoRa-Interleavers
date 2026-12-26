@@ -6,7 +6,7 @@ import system as S
 OUT = "figs/"
 W = "work/"
 plt.rcParams.update({"font.family": "serif", "font.size": 8, "axes.labelsize": 8, "legend.fontsize": 6.3, "xtick.labelsize": 7.5,
-                     "ytick.labelsize": 7.5, "savefig.dpi": 300, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
+                     "ytick.labelsize": 7.5, "savefig.dpi": 600, "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5,
                      "lines.linewidth": 1.2, "mathtext.fontset": "dejavuserif"})
 def save(fig, name):
     fig.tight_layout(pad=0.3); fig.savefig(OUT + name + ".png", bbox_inches="tight", pad_inches=0.02); plt.close(fig); print("saved", name)
@@ -25,7 +25,7 @@ RHO = {"ICS": 0.5, "PS-ICS": 0.25, "SSK-PS-ICS": 0.25, "EICS": 0.75, "LC-32": 0.
 sfs = np.arange(7, 13)
 for nm, r in RHO.items():
     y = [10 * math.log10(sf / ((sf + math.log2(KS[nm])) * (1 - r))) for sf in sfs]
-    ax.plot(sfs, y, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=nm)
+    ax.plot(sfs, y, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=("EICS-style" if nm == "EICS" else nm))
 ax.axhline(0, color="k", lw=0.7)
 ax.set(xlabel="spreading factor", ylabel="asymptotic penalty per bit (dB)")
 ax.legend(frameon=False, fontsize=5.8, ncol=2)
@@ -40,7 +40,7 @@ for nm in ["LoRa", "ICS", "PS-ICS", "SSK-PS-ICS", "EICS", "LC-32", "PGL-32"]:
         k1 = f"E1|SF7|{nm}|eps={e:.2f}|kap=0.0000"; k2 = f"E1b|SF7|{nm}|eps={e:.2f}|kap=0.0000"
         v = (G1.get(k1) or G2.get(k2) or {}).get("req_ebn0_db")
         y.append(v if v is not None else np.nan)
-    ax.plot([-e for e in eps], y, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=nm)
+    ax.plot([-e for e in eps], y, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=("EICS-style" if nm == "EICS" else nm))
 ax.set(xlabel=r"residual CFO $|\varepsilon|$ (bin)", ylabel=r"required $E_b/N_0$ (dB)"); ax.set_ylim(3.5, 20)
 ax.legend(frameon=False, fontsize=5.8, ncol=2, loc="upper left")
 save(fig, "f06a")
@@ -51,7 +51,7 @@ errs = [1, 2, 3, 5]
 for nm in ["LoRa", "PS-ICS", "SSK-PS-ICS", "LC-32", "PGL-32", "SSK-PGL-16"]:
     y = [G3[f"E2|SF12|{nm}|eph{e}"]["req_ebn0_db"] for e in errs]
     y = [v if v is not None else np.nan for v in y]
-    ax.plot(errs, y, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=nm)
+    ax.plot(errs, y, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=("EICS-style" if nm == "EICS" else nm))
 ax.set(xlabel="Doppler-rate pre-compensation error (%)", ylabel=r"required $E_b/N_0$ (dB)"); ax.set_xticks(errs); ax.set_ylim(2.5, 16)
 ax.legend(frameon=False, fontsize=5.8, ncol=2, loc="upper left")
 save(fig, "f06b")
@@ -97,7 +97,7 @@ etas = [0.0, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0]
 for nm in ["SSK-PS-ICS", "EICS", "PGL-32"]:
     for grp, ls in (("eta", "--"), ("eta51", "-")):
         g = [100 * (P3[f"SENS|{grp}|{nm}|{e}"]["r99_every"][0] / P3[f"SENS|{grp}|LoRa|{e}"]["r99_every"][0] - 1) for e in etas]
-        ax.plot(range(len(etas)), g, ls, marker=MK[nm], ms=3.5, color=COL[nm], label=f"{nm}, {'51' if grp == 'eta51' else '20'} B")
+        ax.plot(range(len(etas)), g, ls, marker=MK[nm], ms=3.5, color=COL[nm], label=f"{'EICS-style' if nm == 'EICS' else nm}, {'51' if grp == 'eta51' else '20'} B")
 ax.set_xticks(range(len(etas))); ax.set_xticklabels([str(e) for e in etas])
 ax.axhline(0, color="k", lw=0.7); ax.set(xlabel=r"residual Doppler-rate fraction $\eta$", ylabel="gain over LoRa (%)")
 ax.legend(frameon=False, fontsize=5.5, ncol=1, loc="upper left", handlelength=2.8)
@@ -107,6 +107,6 @@ for grp, vals, xl, nm_ in (("alt", [400, 550, 800, 1200], "orbit altitude (km)",
     fig, ax = plt.subplots(figsize=W2)
     for nm in ["SSK-PS-ICS", "EICS", "PGL-32"]:
         g = [100 * (P3[f"SENS|{grp}|{nm}|{v}"]["r99_every"][0] / P3[f"SENS|{grp}|LoRa|{v}"]["r99_every"][0] - 1) for v in vals]
-        ax.plot(vals, g, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=nm)
+        ax.plot(vals, g, "-", marker=MK[nm], ms=3.5, color=COL[nm], label=("EICS-style" if nm == "EICS" else nm))
     ax.axhline(0, color="k", lw=0.7); ax.set(xlabel=xl, ylabel="gain over LoRa (%)"); ax.legend(frameon=False, fontsize=5.8)
     save(fig, f"f08{nm_}")
