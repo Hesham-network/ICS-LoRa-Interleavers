@@ -36,7 +36,7 @@ Each `icss_r1_gpu*.py` file is a single self-contained script for one GPU (teste
 | Random 32-sets | `code/randsets.py` | `work/randsets_SF7_all.json` |
 | Table III | `code/t22a.py` | `work/table3_sets.json`, `work/t22a.json` |
 | Table IV (approximation (8) and bounds) | `code/gen_table4.py` | `work/table4_new.json` |
-| Fig. 5(a) | `code/f5a_data.py`, `code/f5a_uni.py` | `work/f5a_*.json` |
+| Fig. 4(a) | `code/f5a_data.py`, `code/f5a_uni.py` | `work/f5a_*.json` |
 | SER tables from approximation (8) | `code/sertab.py` | `work/sertab_SF*_*.npy` |
 | Spectrum (Section V-C, Table S-X) | `code/spectrum.py`, `code/spec_table.py` | `work/spec_table.json` |
 | Co-channel capture (Section V-D) | `code/collide.py`, `code/collide_hdr.py` | `work/collide.json`, `work/collide_hdr.json` |
@@ -56,9 +56,11 @@ python3 code/validate_pkt.py                                                    
 
 ## 4. Figures and supplementary tables
 
+All figures are written to `figs/` at 600 dpi.
+
 ```
 python3 code/figs_r1.py; python3 code/figs_r1_rest.py; python3 code/figs_r1_f45.py
-python3 code/figs_r1_f6b.py; python3 code/figs_r1_f8.py; python3 code/figs_f03.py
+python3 code/figs_r1_f6b.py; python3 code/figs_r1_f8.py; python3 code/figs_f03.py; python3 code/figs_f0102.py
 python3 code/gen_supp_tables.py
 ```
 
